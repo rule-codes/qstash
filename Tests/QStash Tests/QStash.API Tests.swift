@@ -80,7 +80,16 @@ struct `QStash.API Tests` {
                 publish: { _ throws(QStash.Failure) in QStash.Published(messageId: "msg_1") },
                 get: { input throws(QStash.Failure) in
                     guard input.id == "msg_1" else { throw .refused(QStash.Error(error: "message not found"), .notFound) }
-                    return QStash.Message(messageId: "msg_1", url: "https://example.com/hook", method: "POST", header: ["X-Customer": ["c1"]], body: "{}", maxRetries: 3, notBefore: 1000, createdAt: 1000)
+                    return QStash.Message(
+                        messageId: "msg_1",
+                        url: "https://example.com/hook",
+                        method: "POST",
+                        header: ["X-Customer": ["c1"]],
+                        body: "{}",
+                        maxRetries: 3,
+                        notBefore: 1000,
+                        createdAt: 1000
+                    )
                 },
                 cancel: { _ throws(QStash.Failure) in QStash.Cancelled() }
             )
