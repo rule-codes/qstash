@@ -20,4 +20,5 @@ Use this package when a program talks to the QStash API of Upstash, or answers i
 - Three of the operations in the specification are declared. Batch, enqueue, queues, schedules, URL groups, the dead letter queue, flow control, signing keys and logs are not; a request for one is answered with 404.
 - The authorization is not part of a call: a client adds its bearer token to each request, and an answerer knows who asks before it answers.
 - The specification gives 202 for a cancel; an answer from this declaration writes 200. The SDK does not read the status apart from success.
+- A typed field that cannot be read, such as `Upstash-Delay: 10` without a unit, makes the request no publish: the router gives a mismatch, and an answer writes 404 where QStash gives 400.
 - An answer has not been run against the SDK itself.
