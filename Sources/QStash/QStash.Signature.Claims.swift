@@ -34,10 +34,8 @@ extension QStash.Signature {
 }
 
 extension QStash.Signature.Claims {
-    /// The seconds a signature is valid from the moment it is made.
     public static let validity: Swift.Int64 = 300
 
-    /// The claims QStash signs for one delivery of `body` to `destination`, made at `moment` in seconds since 1970.
     public init(destination: Swift.String, body: [Byte], moment: Swift.Int64, id: Swift.String) {
         self.init(
             iss: "Upstash",

@@ -1,7 +1,6 @@
 public import JSON
 
 extension QStash.Signature {
-    /// One signing key, as `GET /v2/keys` gives it. Its UTF-8 bytes are the HMAC key.
     @frozen public struct Key: RawRepresentable, Hashable, Sendable {
         public let rawValue: Swift.String
 

@@ -2,7 +2,6 @@ public import JSON
 public import JSON_Macros
 
 extension QStash.Signature {
-    /// The two keys of an account: deliveries are signed with `current`; `next` is the key after a rotation.
     @Coded(nulls: .omitted)
     @frozen public struct Keys: JSON.Coded, Hashable, Sendable {
         public var current: QStash.Signature.Key

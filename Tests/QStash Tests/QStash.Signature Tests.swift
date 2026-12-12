@@ -25,7 +25,10 @@ struct `QStash.Signature Tests` {
 
     @Test
     func `a token is the one openssl gives for the same input and key`() {
-        #expect(QStash.Signature(Self.claims, key: "sig_current")?.token == "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJVcHN0YXNoIiwic3ViIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9ob29rP2E9YiIsImV4cCI6MTgwMDAwMDMwMCwibmJmIjoxODAwMDAwMDAwLCJpYXQiOjE4MDAwMDAwMDAsImp0aSI6Im1zZ18xLjEiLCJib2R5IjoiazZJNWNha1U1ZXJMOEtqU1VWVE5vd25Ed2NjdnU1a1UxSHhnODh0b0ZZZyJ9._QUIkqDuf-znwOhDjSsP2qIImryW6Vi6jfoMAmXWfc8")
+        #expect(
+            QStash.Signature(Self.claims, key: "sig_current")?.token
+                == "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJVcHN0YXNoIiwic3ViIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9ob29rP2E9YiIsImV4cCI6MTgwMDAwMDMwMCwibmJmIjoxODAwMDAwMDAwLCJpYXQiOjE4MDAwMDAwMDAsImp0aSI6Im1zZ18xLjEiLCJib2R5IjoiazZJNWNha1U1ZXJMOEtqU1VWVE5vd25Ed2NjdnU1a1UxSHhnODh0b0ZZZyJ9._QUIkqDuf-znwOhDjSsP2qIImryW6Vi6jfoMAmXWfc8"
+        )
     }
 
     @Test
