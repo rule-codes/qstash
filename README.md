@@ -25,4 +25,4 @@ Use this package when a program talks to the QStash API of Upstash, or answers i
 - The specification gives 202 for a cancel; an answer from this declaration writes 200. The SDK does not read the status apart from success.
 - A typed field that cannot be read, such as `Upstash-Delay: 10` without a unit, makes the request no publish: the router gives a mismatch, and an answer writes 404 where QStash gives 400.
 - The package makes a signature and does not verify one.
-- An answer has not been run against the SDK itself.
+- No kept test runs an answer against the SDK itself.
