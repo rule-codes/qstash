@@ -6,7 +6,6 @@ import IETF_RFC_9110
 import Interface
 import JSON
 import QStash
-import QStash_Test_Support
 import Testing
 
 @Suite
@@ -81,8 +80,8 @@ struct `QStash.API Tests` {
                 get: { input throws(QStash.Failure) in
                     guard input.id == "msg_1" else { throw .refused(QStash.Error(error: "message not found"), .notFound) }
                     return QStash.Message(
-                        messageId: "msg_1",
-                        url: "https://example.com/hook",
+                        id: "msg_1",
+                        destination: "https://example.com/hook",
                         method: "POST",
                         header: ["X-Customer": ["c1"]],
                         body: "{}",
@@ -106,5 +105,10 @@ struct `QStash.API Tests` {
         let response = await QStash.API.served(implementation)(try Self.published())
         #expect(response.status == .ok)
         #expect(response.content == Self.bytes(#"{"messageId":"msg_1"}"#))
+        let got = await QStash.API.served(implementation)(try QStash.API.router.request(for: .messages(.get(id: "msg_1"))))
+        let text = String(decoding: (got.content ?? []).map(\.bitPattern), as: UTF8.self)
+        #expect(text.contains(#""messageId":"msg_1""#))
+        #expect(text.contains(#""url":"https://example.com/hook""#))
+        #expect(text.contains(#""maxRetries":3"#))
     }
 }

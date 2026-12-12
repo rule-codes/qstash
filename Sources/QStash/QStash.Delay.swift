@@ -1,9 +1,10 @@
+public import Cardinal
+
 extension QStash {
     @frozen public struct Delay: Hashable, Sendable {
-        public let seconds: Swift.Int
+        public let seconds: Cardinal
 
-        public init?(seconds: Swift.Int) {
-            guard seconds >= 0 else { return nil }
+        public init(seconds: Cardinal) {
             self.seconds = seconds
         }
     }
@@ -36,7 +37,7 @@ extension QStash.Delay: LosslessStringConvertible {
             parts += 1
         }
         guard digits.isEmpty, parts > 0 else { return nil }
-        self.init(seconds: seconds)
+        self.init(seconds: Cardinal(Swift.UInt(seconds)))
     }
 
     public var description: Swift.String { "\(seconds)s" }

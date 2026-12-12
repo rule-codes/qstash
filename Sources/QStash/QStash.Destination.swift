@@ -1,3 +1,5 @@
+public import JSON
+
 extension QStash {
     @frozen public struct Destination: RawRepresentable, Hashable, Sendable {
         public let rawValue: Swift.String
@@ -22,3 +24,5 @@ extension QStash.Destination: ExpressibleByStringLiteral {
         self.init(rawValue: value)
     }
 }
+
+extension QStash.Destination: JSON.Coded {}

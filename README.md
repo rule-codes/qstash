@@ -16,7 +16,7 @@ Use this package when a program talks to the QStash API of Upstash, or answers i
 - `QStash.Delay` reads a sum of parts with the units `s`, `m`, `h` and `d` (`1d10h30m`) and prints its seconds (`124200s`). A number without a unit is no delay.
 - `QStash.Method` reads its name whatever its case.
 - A token is the one `openssl dgst -sha256 -hmac` gives for the same header, claims and key.
-- A client over an answer gets what the implementation gives: `QStash.API(sending: QStash.API.served(implementation))`, with `served` in `QStash Test Support`.
+- A client over an answer gets what the implementation gives: `QStash.API(sending: QStash.API.served(implementation))`, with `served` in `QStash`.
 
 ## Limits
 

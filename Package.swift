@@ -12,8 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "QStash", targets: ["QStash"]),
-        .library(name: "QStash Test Support", targets: ["QStash Test Support"]),
+        .library(name: "QStash", targets: ["QStash"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -27,6 +26,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/nist-fips-180-4", branch: "main"),
         .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
         .target(
@@ -49,23 +49,13 @@ let package = Package(
                 .product(name: "FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "ASCII", package: "ascii"),
-            ]
-        ),
-        .target(
-            name: "QStash Test Support",
-            dependencies: [
-                .target(name: "QStash"),
-                .product(name: "Interface", package: "interface"),
-                .product(name: "HTTP", package: "http-router"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .testTarget(
             name: "QStash Tests",
             dependencies: [
                 .target(name: "QStash"),
-                .target(name: "QStash Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Router", package: "http-router"),
