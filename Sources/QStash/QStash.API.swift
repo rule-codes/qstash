@@ -7,6 +7,7 @@ extension QStash {
     @frozen public struct API: API.Interface, Sendable {
         public protocol Interface {
             var messages: QStash.Messages { get }
+            var keys: QStash.Keys { get }
         }
     }
 }

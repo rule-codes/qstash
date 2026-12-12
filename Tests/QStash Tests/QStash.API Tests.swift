@@ -92,7 +92,8 @@ struct `QStash.API Tests` {
                     )
                 },
                 cancel: { _ throws(QStash.Failure) in QStash.Cancelled() }
-            )
+            ),
+            keys: QStash.Keys(get: { _ throws(QStash.Failure) in QStash.Signature.Keys(current: "sig_a", next: "sig_b") })
         )
         let client = QStash.API(sending: QStash.API.served(implementation))
         #expect(try await client.messages.get(id: "msg_1").header == ["X-Customer": ["c1"]])
@@ -100,6 +101,8 @@ struct `QStash.API Tests` {
         await #expect(throws: QStash.Failure.refused(QStash.Error(error: "message not found"), .notFound)) {
             try await client.messages.get(id: "msg_2")
         }
+        #expect(try await client.keys.get() == QStash.Signature.Keys(current: "sig_a", next: "sig_b"))
+        #expect(try QStash.API.router.request(for: .keys(.get())).target.reference == "/v2/keys")
         let response = await QStash.API.served(implementation)(try Self.published())
         #expect(response.status == .ok)
         #expect(response.content == Self.bytes(#"{"messageId":"msg_1"}"#))
