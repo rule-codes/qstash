@@ -2,12 +2,13 @@ public import Cardinal
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+public import Upstash
 
-extension QStash {
+extension Upstash.QStash {
     @Coded(nulls: .omitted)
     @frozen public struct Message: JSON.Coded, Hashable, Sendable {
-        @Named("messageId") public var id: QStash.Message.ID
-        @Named("url") public var destination: QStash.Destination
+        @Named("messageId") public var id: Upstash.QStash.Message.ID
+        @Named("url") public var destination: Upstash.QStash.Destination
         public var method: Swift.String
         public var header: [Swift.String: [Swift.String]]
         public var body: Swift.String?
@@ -17,8 +18,8 @@ extension QStash {
         public var createdAt: Swift.Int64
 
         public init(
-            id: QStash.Message.ID,
-            destination: QStash.Destination,
+            id: Upstash.QStash.Message.ID,
+            destination: Upstash.QStash.Destination,
             method: Swift.String,
             header: [Swift.String: [Swift.String]] = [:],
             body: Swift.String? = nil,

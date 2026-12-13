@@ -1,8 +1,9 @@
 public import Cardinal
 public import JSON
 public import JSON_Macros
+public import Upstash
 
-extension QStash {
+extension Upstash.QStash {
     @Coded
     @frozen public struct Cancelled: JSON.Coded, Hashable, Sendable {
         public var cancelled: Cardinal

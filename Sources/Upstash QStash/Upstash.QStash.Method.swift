@@ -1,4 +1,5 @@
-extension QStash {
+public import Upstash
+extension Upstash.QStash {
     @frozen public enum Method: Swift.String, Hashable, Sendable, CaseIterable {
         case get = "GET"
         case post = "POST"
@@ -8,7 +9,7 @@ extension QStash {
     }
 }
 
-extension QStash.Method: LosslessStringConvertible {
+extension Upstash.QStash.Method: LosslessStringConvertible {
     public init?(_ description: Swift.String) {
         self.init(rawValue: description.uppercased())
     }

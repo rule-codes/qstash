@@ -1,6 +1,7 @@
 public import JSON
+public import Upstash
 
-extension QStash.Signature {
+extension Upstash.QStash.Signature {
     @frozen public struct Key: RawRepresentable, Hashable, Sendable {
         public let rawValue: Swift.String
 
@@ -10,7 +11,7 @@ extension QStash.Signature {
     }
 }
 
-extension QStash.Signature.Key: LosslessStringConvertible {
+extension Upstash.QStash.Signature.Key: LosslessStringConvertible {
     public init(_ description: Swift.String) {
         self.init(rawValue: description)
     }
@@ -18,10 +19,10 @@ extension QStash.Signature.Key: LosslessStringConvertible {
     public var description: Swift.String { rawValue }
 }
 
-extension QStash.Signature.Key: ExpressibleByStringLiteral {
+extension Upstash.QStash.Signature.Key: ExpressibleByStringLiteral {
     public init(stringLiteral value: Swift.String) {
         self.init(rawValue: value)
     }
 }
 
-extension QStash.Signature.Key: JSON.Coded {}
+extension Upstash.QStash.Signature.Key: JSON.Coded {}

@@ -1,7 +1,8 @@
 public import JSON
 public import JSON_Macros
+public import Upstash
 
-extension QStash {
+extension Upstash.QStash {
     @Coded
     @frozen public struct Error: JSON.Coded, Hashable, Sendable {
         public var error: Swift.String

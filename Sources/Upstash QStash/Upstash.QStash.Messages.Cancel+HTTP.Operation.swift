@@ -3,10 +3,11 @@ import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import Upstash
 
-extension QStash.Messages.Get: HTTP.Operation {
+extension Upstash.QStash.Messages.Cancel: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v2/messages"
         \.id
     }

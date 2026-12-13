@@ -1,6 +1,7 @@
 public import Cardinal
+public import Upstash
 
-extension QStash {
+extension Upstash.QStash {
     @frozen public struct Delay: Hashable, Sendable {
         public let seconds: Cardinal
 
@@ -10,7 +11,7 @@ extension QStash {
     }
 }
 
-extension QStash.Delay: LosslessStringConvertible {
+extension Upstash.QStash.Delay: LosslessStringConvertible {
     public init?(_ description: Swift.String) {
         var seconds = 0
         var digits = ""

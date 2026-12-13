@@ -1,8 +1,9 @@
 public import Byte
 public import JSON
 public import JSON_Macros
+public import Upstash
 
-extension QStash.Signature {
+extension Upstash.QStash.Signature {
     @Coded(nulls: .omitted)
     @frozen public struct Claims: JSON.Coded, Hashable, Sendable {
         public var iss: Swift.String
@@ -33,7 +34,7 @@ extension QStash.Signature {
     }
 }
 
-extension QStash.Signature.Claims {
+extension Upstash.QStash.Signature.Claims {
     public static let validity: Swift.Int64 = 300
 
     public init(destination: Swift.String, body: [Byte], moment: Swift.Int64, id: Swift.String) {
@@ -44,7 +45,7 @@ extension QStash.Signature.Claims {
             nbf: moment,
             iat: moment,
             jti: id,
-            body: QStash.Signature.digest(of: body)
+            body: Upstash.QStash.Signature.digest(of: body)
         )
     }
 }

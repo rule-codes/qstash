@@ -5,15 +5,16 @@ import IETF_RFC_2104
 import IETF_RFC_4648
 import IETF_RFC_7519
 import JSON
+public import Upstash
 
-extension QStash {
+extension Upstash.QStash {
     @frozen public struct Signature: Hashable, Sendable {
         public let token: Swift.String
 
-        public init?(_ claims: QStash.Signature.Claims, key: QStash.Signature.Key) {
+        public init?(_ claims: Upstash.QStash.Signature.Claims, key: Upstash.QStash.Signature.Key) {
             var payload: [UInt8] = []
             do throws(JSON.Error) {
-                try QStash.Signature.Claims.coder.serialize(claims, into: &payload)
+                try Upstash.QStash.Signature.Claims.coder.serialize(claims, into: &payload)
             } catch {
                 return nil
             }
@@ -32,7 +33,7 @@ extension QStash {
     }
 }
 
-extension QStash.Signature {
+extension Upstash.QStash.Signature {
     public static func digest(of bytes: [Byte]) -> Swift.String {
         let digest = NIST.FIPS.`180`.`4`.SHA256.digest(bytes).bytes
         return Swift.String(decoding: IETF.RFC.`4648`.Base64.URL.encode(digest).map(\.byte.underlying), as: UTF8.self)

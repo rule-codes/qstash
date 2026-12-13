@@ -1,4 +1,5 @@
-extension QStash {
+public import Upstash
+extension Upstash.QStash {
     @frozen public struct Retries: Hashable, Sendable {
         public let count: Swift.Int
 
@@ -9,7 +10,7 @@ extension QStash {
     }
 }
 
-extension QStash.Retries: LosslessStringConvertible {
+extension Upstash.QStash.Retries: LosslessStringConvertible {
     public init?(_ description: Swift.String) {
         guard let number = Swift.Int(description) else { return nil }
         self.init(number)

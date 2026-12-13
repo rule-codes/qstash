@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "qstash",
+    name: "upstash-qstash",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -12,12 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "QStash", targets: ["QStash"])
+        .library(name: "Upstash QStash", targets: ["Upstash QStash"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/upstash", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON"]),
-        .package(url: "https://github.com/rule-codes/json", branch: "main"),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
@@ -30,8 +31,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "QStash",
+            name: "Upstash QStash",
             dependencies: [
+                .product(name: "Upstash", package: "upstash"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -53,9 +55,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "QStash Tests",
+            name: "Upstash QStash Tests",
             dependencies: [
-                .target(name: "QStash"),
+                .target(name: "Upstash QStash"),
+                .product(name: "Upstash", package: "upstash"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Router", package: "http-router"),

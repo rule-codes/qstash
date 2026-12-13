@@ -4,17 +4,18 @@ public import HTTP
 public import HTTP_Router
 public import IETF_RFC_9110
 import JSON
+public import Upstash
 
-extension QStash.Failure {
+extension Upstash.QStash.Failure {
     @frozen public struct Refusal: Sendable {
         public init() {}
     }
 }
 
-extension QStash.Failure.Refusal: Coding {
+extension Upstash.QStash.Failure.Refusal: Coding {
     public typealias Input = HTTP.Router.Response
 
-    public typealias Output = QStash.Failure
+    public typealias Output = Upstash.QStash.Failure
 
     public typealias Buffer = HTTP.Router.Response
 
@@ -22,11 +23,11 @@ extension QStash.Failure.Refusal: Coding {
 
     public typealias Body = Never
 
-    public func parse(_ input: inout HTTP.Router.Response) throws(HTTP.Router.Error) -> QStash.Failure {
+    public func parse(_ input: inout HTTP.Router.Response) throws(HTTP.Router.Error) -> Upstash.QStash.Failure {
         guard input.status.isClientError || input.status.isServerError else { throw .mismatch }
-        let stated: QStash.Error?
+        let stated: Upstash.QStash.Error?
         do throws(JSON.Error) {
-            stated = try input.content.map { content throws(JSON.Error) in try QStash.Error.coder.parse(content.span) }
+            stated = try input.content.map { content throws(JSON.Error) in try Upstash.QStash.Error.coder.parse(content.span) }
         } catch {
             stated = nil
         }
@@ -34,7 +35,7 @@ extension QStash.Failure.Refusal: Coding {
         return .refused(stated, input.status)
     }
 
-    public func serialize(_ output: QStash.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
+    public func serialize(_ output: Upstash.QStash.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         guard case .refused(let error, let status) = output else { throw .unprintable }
         buffer.status = status
         buffer.headers.remove(.contentType)
@@ -44,7 +45,7 @@ extension QStash.Failure.Refusal: Coding {
         }
         var text: [UInt8] = []
         do throws(JSON.Error) {
-            try QStash.Error.coder.serialize(error, into: &text)
+            try Upstash.QStash.Error.coder.serialize(error, into: &text)
         } catch {
             throw .unprintable
         }
